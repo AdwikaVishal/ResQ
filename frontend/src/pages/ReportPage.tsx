@@ -1,0 +1,1 @@
+export const ReportPage = () => <div className="p-6">Report incident (voice-first) — coming soon</div>

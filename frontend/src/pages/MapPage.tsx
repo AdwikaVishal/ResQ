@@ -1,0 +1,1 @@
+export const MapPage = () => <div className="p-6">Incident map — coming soon</div>

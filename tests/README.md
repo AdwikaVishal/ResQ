@@ -1,0 +1,1 @@
+# Shared / e2e test placeholders

@@ -1,0 +1,1 @@
+export const LoginPage = () => <div className="p-6">Login — coming soon</div>

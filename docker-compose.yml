@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_USER: resq
+      POSTGRES_PASSWORD: resq
+      POSTGRES_DB: resq
+    ports:
+      - "5432:5432"
+    volumes:
+      - resq_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resq -d resq"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  resq_db_data:
+
+# NOTE: Docker Compose is for LOCAL PostgreSQL/PostGIS development only.
+# The application must not depend on Docker in production. Provision
+# PostgreSQL + PostGIS independently and connect via DATABASE_URL.
