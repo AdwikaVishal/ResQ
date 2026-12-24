@@ -44,6 +44,7 @@ export interface Incident {
   category: IncidentCategory
   severity: IncidentSeverity
   status: IncidentStatus
+  verification_status: string
   location: GeoJSONPoint
   address?: string | null
   reporter_id: string
@@ -52,6 +53,9 @@ export interface Incident {
   closed_at?: string | null
   created_at: string
   updated_at: string
+  latitude?: number | null
+  longitude?: number | null
+  confidence_metadata?: Record<string, unknown> | null
 }
 
 export interface IncidentCreateInput {
@@ -61,6 +65,17 @@ export interface IncidentCreateInput {
   severity?: IncidentSeverity
   location: GeoJSONPoint
   address?: string
+  source?: string
+}
+
+export interface IncidentUpdateInput {
+  title?: string
+  description?: string | null
+  category?: IncidentCategory
+  severity?: IncidentSeverity
+  status?: IncidentStatus
+  address?: string | null
+  assigned_responder_id?: string | null
 }
 
 export interface Resource {
@@ -73,6 +88,98 @@ export interface Resource {
   capacity?: number | null
   created_at: string
   updated_at: string
+  deleted_at?: string | null
+  latitude?: number | null
+  longitude?: number | null
+}
+
+export interface ResourceCreateInput {
+  name: string
+  type: string
+  address?: string
+  status?: string
+  capacity?: number
+  location?: GeoJSONPoint | null
+}
+
+export interface ResourceUpdateInput {
+  name?: string
+  type?: string
+  address?: string | null
+  status?: string
+  capacity?: number | null
+}
+
+export interface Responder {
+  id: string
+  user_id: string
+  email: string
+  full_name?: string | null
+  skills: string[]
+  availability: string
+  capacity?: number | null
+  is_active: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface Assignment {
+  id: string
+  incident_id: string
+  responder_id: string
+  resource_id?: string | null
+  assigned_by: string
+  status: string
+  assigned_at: string
+  approved_at?: string | null
+  approved_by?: string | null
+}
+
+export interface AssignmentPrepareInput {
+  incident_id: string
+  responder_id: string
+  resource_id?: string | null
+}
+
+export interface AssignmentApproveInput {
+  approved: boolean
+}
+
+export interface IncidentUpdateRecord {
+  id: string
+  incident_id: string
+  updated_by: string
+  field_name?: string | null
+  old_value?: Record<string, unknown> | null
+  new_value?: Record<string, unknown> | null
+  note?: string | null
+  created_at: string
+}
+
+export interface TriageRequestInput {
+  category: string
+  description?: string | null
+  has_location: boolean
+  reported_urgency?: string | null
+  corroboration_count?: number
+}
+
+export interface TriageResponse {
+  suggested_severity: string
+  reasons: string[]
+  missing_information: string[]
+  confidence: number
+  human_review_required: boolean
+}
+
+export interface DashboardSummary {
+  total_incidents: number
+  by_status: Record<string, number>
+  by_severity: Record<string, number>
+  by_category: Record<string, number>
+  unverified_count: number
+  proposed_assignments: number
+  available_resources: number
 }
 
 export interface Paginated<T> {
@@ -96,4 +203,23 @@ export interface ApiError {
   message: string
   details: Array<{ field?: string; issue: string }>
   request_id?: string
+}
+
+export interface AuthTokens {
+  access_token: string
+  refresh_token: string
+  token_type: string
+}
+
+export interface LoginInput {
+  email: string
+  password: string
+}
+
+export interface RegisterInput {
+  email: string
+  password: string
+  role?: UserRole
+  full_name?: string
+  phone?: string
 }

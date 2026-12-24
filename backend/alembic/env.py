@@ -4,18 +4,18 @@ from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config, pool
 
-from alembic import context
-
 import app.db.base  # noqa: F401  ensures Base metadata is registered
+import app.models  # noqa: F401  registers all model metadata
+from alembic import context
+from app.core.config import escape_alembic_config_value, settings
 from app.db.base import Base
-from app.core.config import settings
 
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-config.set_main_option("sqlalchemy.url", settings.database_url)
+config.set_main_option("sqlalchemy.url", escape_alembic_config_value(settings.database_url))
 
 target_metadata = Base.metadata
 
